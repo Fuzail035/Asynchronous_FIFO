@@ -89,7 +89,7 @@ module fifo_memo#(parameter datawidth=3,ptrwidth=3,depth=8)
 input rden,rdclk, input[ptrwidth:0]brdptr,input empty,
 output [datawidth-1:0]dout
 );
-/*fifo mem, like 32x8 had 32 mem locations (or depth 32) and 8 bits in each location, also last wala pahle ayega*/
+  
 reg[datawidth-1:0]fifo_mem[0:depth-1];
 
 /*sync write op*/
@@ -120,7 +120,7 @@ wire[ptrwidth:0]gwrptr,grdptr;
 
 
 
-//synchronisng pointers by calling them kindof function call
+//synchronisng pointers
 cdc_2ff_sync#(ptrwidth) sync_write(rclk,rrst,gwrptr,g_wrptr_sync); //sync_write is just kind of dut name
 cdc_2ff_sync#(ptrwidth) sync_read(wclk,wrst,grdptr,g_rdptr_sync); 
 
