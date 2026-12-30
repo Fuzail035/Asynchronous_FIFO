@@ -67,8 +67,10 @@ The design was simulated using **AMD Vivado** with independent write and read cl
 The testbench exercises the following conditions:
 
 - Initial FIFO empty condition.
+- FIFO underflow check.
 - FIFO write operations.
 - FIFO full condition after filling the FIFO.
+- FIFO overflow check.
 - FIFO read operations.
 - FIFO empty condition after draining the FIFO.
 
